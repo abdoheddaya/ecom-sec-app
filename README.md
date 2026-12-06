@@ -1,3 +1,47 @@
+# ecom-sec-app
+
+Application e-commerce sécurisée avec Spring Boot, Angular et Keycloak.
+
+Dépôt : [abdoheddaya/ecom-sec-app](https://github.com/abdoheddaya/ecom-sec-app).
+
+Cette version adapte un projet existant avec autorisation. L'historique Git conserve les contributions d'origine ; les nouveaux commits ne revendiquent que leurs propres modifications.
+
+## Prérequis et exécution
+
+- JDK 21 recommandé ; les versions Java déclarées dans chaque pom.xml restent inchangées.
+- Maven Wrapper fourni dans chaque service (pas besoin de Maven global).
+- Docker Compose pour les dépendances lorsque le dépôt fournit un fichier compose.
+
+Configurer Keycloak et ses clients/roles conformément au guide ci-dessous. Dans app-angular : `npm ci`, `npm run build`, puis `npm start`.
+
+Exécuter chaque service dans un terminal distinct, depuis son propre dossier :
+
+```sh
+# inventory-service
+cd inventory-service
+# Windows : .\mvnw.cmd test
+./mvnw test
+./mvnw spring-boot:run
+# Après arrêt du service, revenir à la racine avant de choisir un autre service.
+
+# order-service
+cd order-service
+# Windows : .\mvnw.cmd test
+./mvnw test
+./mvnw spring-boot:run
+# Après arrêt du service, revenir à la racine avant de choisir un autre service.
+```
+
+## Droits et limites
+
+Aucune licence de projet n'est fournie dans le dépôt source inspecté. Cette adaptation est publiée sur la base de l'autorisation de reprise, modification et publication déclarée par le responsable de ce dépôt. Elle n'ajoute aucune licence ni autorisation générale de réutilisation. Les avis de tiers restent applicables.
+
+Les captures historiques ont été retirées de cette version pour ne pas republier de données personnelles ni de secrets de démonstration. Elles restent présentes dans l'historique conservé ; tout identifiant réel qui y aurait figuré doit être révoqué ou renouvelé.
+
+Les identifiants et mots de passe de démonstration ne conviennent pas à la production. Le changement des espaces de noms Java peut rendre incompatibles d'anciens événements Axon sérialisés : utiliser un environnement de démonstration neuf ou prévoir une migration explicite, sans effacer les données existantes.
+
+## Documentation technique conservée
+
 # Keycloak – Partie 1 : Installation, configuration et authentification
 
 Ce document résume les étapes réalisées lors de la première partie : installation de Keycloak, création d'un realm, d'un client, de rôles et d'utilisateurs, test de l'authentification avec Postman, puis personnalisation (OTP, politique de mot de passe, etc.).
@@ -38,7 +82,7 @@ bin/kc.sh start-dev
 # Windows
 bin\kc.bat start-dev
 ```
-![img.png](img.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 4. Accéder à la console : <http://localhost:8080>
 
 ---
@@ -48,8 +92,8 @@ bin\kc.bat start-dev
 - **Version 23** : au premier accès à la console d'administration, on crée l'administrateur depuis l'interface (ex. `admin` / `admin`).
 - **Version 26** : le nom d'utilisateur et le mot de passe de l'administrateur doivent être fournis via des **variables d'environnement avant le démarrage** (`KC_BOOTSTRAP_ADMIN_USERNAME` et `KC_BOOTSTRAP_ADMIN_PASSWORD`).
 
-![img_1.png](img_1.png)
-![img_2.png](img_2.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 ---
 
 ## 4. Création du Realm
@@ -58,8 +102,8 @@ Un **Realm** est le « royaume » à sécuriser : il regroupe applications, util
 
 - Nom du realm créé : **`bdcc`**
 
-![img_3.png](img_3.png)
-![img_4.png](img_4.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 ---
 
 ## 5. Création du Client
@@ -70,8 +114,8 @@ Pour chaque application (ou frontend), on crée un **client**.
 - Paramètres par défaut conservés.
 - Point d'attention : **Web Origins** — si le domaine du frontend (ex. `http://localhost:4200`) n'est pas autorisé, on rencontrera des problèmes CORS. Ce paramètre sera défini plus tard lors de la sécurisation du frontend.
 
-![img_5.png](img_5.png)
-![img_6.png](img_6.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 ---
 
 ## 6. Création des rôles
@@ -81,7 +125,7 @@ Deux rôles créés :
 - `USER`
 - `ADMIN`
 
-![img_7.png](img_7.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 ---
 
 ## 7. Création des utilisateurs
@@ -94,10 +138,10 @@ Deux rôles créés :
 - Pour définir le mot de passe : onglet **Credentials → Set password**.
 - Par défaut, le mot de passe est *temporaire* (l'utilisateur doit le changer à la première connexion). Ici, l'option est **désactivée** pour faciliter les tests avec Postman.
 
-![img_8.png](img_8.png)
-![img_9.png](img_9.png)
-![img_10.png](img_10.png)
-![img_11.png](img_11.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 ---
 
 ## 8. Affectation des rôles aux utilisateurs
@@ -105,10 +149,10 @@ Deux rôles créés :
 Dans l'onglet **Role mapping** de chaque utilisateur :
 
 - `user1` → rôle `USER`
-![img_13.png](img_13.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 - `user2` → rôles `USER` et `ADMIN`
-![img_12.png](img_12.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ---
 
@@ -121,7 +165,7 @@ Dans l'onglet **Role mapping** de chaque utilisateur :
 ```
 http://localhost:8080/realms/ecom-app-realm/.well-known/openid-configuration
 ```
-![img_14.png](img_14.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 ### Requête `POST`
 
 **Headers**
@@ -139,7 +183,7 @@ http://localhost:8080/realms/ecom-app-realm/.well-known/openid-configuration
 | `password` | `1234` |
 | `client_id` | `app-test` |
 
-![img_15.png](img_15.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 La réponse contient :
 
@@ -157,7 +201,7 @@ En collant le token sur <https://jwt.io> on peut en voir le contenu :
 - **Access token** : signé avec **RSA**. Contient la date d'expiration (`exp`), `jti`, l'audience (`aud`), `sub` (identifiant de l'utilisateur), `realm_access` (rôles), ainsi que `given_name`, `family_name`, `email`, etc.
 - **Refresh token** : signé avec **HMAC**. Il ne sert qu'à renouveler les tokens : il ne contient ni rôles ni informations utilisateur, seulement l'identifiant et la date d'expiration.
 
-![img_16.png](img_16.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 > 💡 Cas d'usage : une application mobile envoie le formulaire (username/mot de passe), reçoit le token, le stocke, puis l'utilise pour accéder au backend.
 
 ---
@@ -174,7 +218,7 @@ On remplace `grant_type=password` par `grant_type=refresh_token` : plus besoin d
 
 Keycloak renvoie un **nouvel access token** et un **nouveau refresh token**.
 
-![img_17.png](img_17.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 ---
 
 ## 12. Authentification avec Client Credentials
@@ -189,7 +233,7 @@ Utile pour l'authentification **entre services backend**.
 - Activer **Service account roles**
 - Enregistrer, puis récupérer le **Client secret** dans l'onglet **Credentials**
 
-![img_18.png](img_18.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 ### Requête Postman
 
 | Clé | Valeur |
@@ -201,7 +245,7 @@ Utile pour l'authentification **entre services backend**.
 
 > ⚠️ Une fois **Client authentication** activée, l'authentification par `password` nécessite aussi l'envoi du `client_secret`, sinon la requête est refusée (*non autorisé*).
 
-![img_19.png](img_19.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 ---
 
 # Part 2 : Sécuriser une architecture micro-service Spring / Angular avec Keycloak
@@ -209,59 +253,59 @@ Utile pour l'authentification **entre services backend**.
 ## 1. Backend Spring Boot (`inventory-service`)
 
 ### 1er test
-![img_20.png](img_20.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ## 2. Frontend Angular
 
 ### Navbar
-![img_21.png](img_21.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### 1er test (navbar + components)
-![img_22.png](img_22.png)
-![img_23.png](img_23.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### Liste des produits
-![img_24.png](img_24.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ## 3. Keycloak
 
 ### Test avec authentification Keycloak
-![img_25.png](img_25.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### Test de l'endpoint `/auth`
-![img_26.png](img_26.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### Test du `JwtAuthConverter`
-![img_27.png](img_27.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ## 4. Angular + Keycloak
 
 ### Test de l'intégration
-![img_28.png](img_28.png)
-![img_29.png](img_29.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### Login
-![img_30.png](img_30.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ### Modification des paramètres de login dans Keycloak
-![img_31.png](img_31.png)
-![img_32.png](img_32.png)
-![img_33.png](img_33.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 # Part 3 : order-service + communication sécurisée entre microservices
 
 Création d'un second microservice `order-service` (port 8088), sécurisé avec OAuth2 Resource Server (JWT Keycloak). Il communique avec `inventory-service` via **OpenFeign**, en propageant le JWT de l'utilisateur grâce à un `RequestInterceptor`.
 
 ## 1. Test de la base de données (h2-console)
-![img_34.png](img_34.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ## 2. Endpoint `GET /api/orders`
-![img_35.png](img_35.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ## 3. Liste des commandes dans Angular
-![img_36.png](img_36.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ## 4. Ajout du bouton Details
-![img_37.png](img_37.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
 
 ## 5. Détails d'une commande
-![img_38.png](img_38.png)
+*Capture historique omise : elle peut contenir des identifiants, des données personnelles ou des espaces de noms obsolètes. Voir le code et les exemples textuels.*
