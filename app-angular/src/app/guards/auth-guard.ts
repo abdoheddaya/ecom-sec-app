@@ -18,6 +18,7 @@ export class AuthGuard extends KeycloakAuthGuard {
       await this.keycloak.login({
         redirectUri: window.location.origin + state.url
       });
+      return false;
     }
     const requiredRoles = route.data['roles'];
 

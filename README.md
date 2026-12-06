@@ -32,6 +32,24 @@ cd order-service
 # Après arrêt du service, revenir à la racine avant de choisir un autre service.
 ```
 
+## Environnement local reproductible
+
+`docker compose up -d` démarre Keycloak sur `http://localhost:8080` et importe
+le realm `ecom-app-realm`. Le client public `app-client` et l'utilisateur
+`demo-admin` / `local-demo-only` sont réservés à la démonstration locale.
+Ne pas utiliser ces identifiants en production ni exposer ce conteneur publiquement.
+
+La variable `KEYCLOAK_PORT` permet de changer le port publié. Si ce port change,
+adapter aussi l'URL Keycloak du frontend et les propriétés Spring
+`spring.security.oauth2.resourceserver.jwt.issuer-uri` et `jwk-set-uri`.
+Le client HTTP du service commandes accepte `INVENTORY_SERVICE_URL` (par défaut
+`http://localhost:8087`).
+
+Les tests Java des commandes remplacent uniquement le client inventaire par un
+jeu de produits contrôlé et vérifient la création des commandes et de leurs lignes.
+Les tests Angular couvrent le rendu anonyme/administrateur et les autorisations
+du garde. Exécuter `npm test -- --watch=false` et `npm run build` dans `app-angular`.
+
 ## Droits et limites
 
 Aucune licence de projet n'est fournie dans le dépôt source inspecté. Cette adaptation est publiée sur la base de l'autorisation de reprise, modification et publication déclarée par le responsable de ce dépôt. Elle n'ajoute aucune licence ni autorisation générale de réutilisation. Les avis de tiers restent applicables.

@@ -10,13 +10,13 @@ import {KeycloakProfile} from 'keycloak-js';
 })
 export class App implements OnInit{
   protected readonly title = signal('app-angular');
-  public profile?: KeycloakProfile;
+  public readonly profile = signal<KeycloakProfile | undefined>(undefined);
 
   constructor(public keycloakService: KeycloakService) {}
 
   ngOnInit() {
     if (this.keycloakService.isLoggedIn()) {
-      this.keycloakService.loadUserProfile().then(p => this.profile = p);
+      this.keycloakService.loadUserProfile().then(p => this.profile.set(p));
     }
   }
  async handleLogin() { this.keycloakService.login({ redirectUri: window.location.origin }); }
